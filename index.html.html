@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Troca de senha — Exercício de conscientização</title>
+  <style>
+    body { font-family: system-ui, Arial, sans-serif; margin: 0; background: #f7f7fb; color: #1f2d3d; }
+    header { background: #1f6feb; color: #fff; padding: 16px; }
+    main { max-width: 640px; margin: 24px auto; background: #fff; padding: 24px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.06); }
+    h1 { font-size: 1.4rem; margin: 0 0 8px; }
+    .subtitle { color: #dbe9ff; font-size: .95rem; }
+    label { display: block; margin: 14px 0 6px; font-weight: 600; }
+    input { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 1rem; }
+    button { margin-top: 18px; background: #1f6feb; color: #fff; border: none; padding: 12px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+    button:hover { background: #155ec7; }
+    .hint { background: #f0f7ff; border: 1px solid #cfe4ff; padding: 12px; border-radius: 8px; margin-top: 16px; color: #0b3e7f; }
+    .edu { margin-top: 22px; padding: 16px; border-left: 4px solid #1f6feb; background: #f8fbff; }
+    footer { text-align: center; color: #64748b; padding: 16px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Troca de senha (simulação)</h1>
+    <div class="subtitle">Exercício de conscientização — não insira credenciais reais</div>
+  </header>
+
+  <main>
+    <p class="hint">
+      Este é um ambiente de laboratório. Use apenas dados fictícios. Não colete, não insira e não compartilhe credenciais verdadeiras.
+    </p>
+
+    <form id="formSimulado" autocomplete="off">
+      <label for="participantId">ID do participante (fictício)</label>
+      <input id="participantId" name="participantId" placeholder="Ex.: TURMA-A-001" required />
+
+      <label for="newPass">Nova “senha” (fictícia)</label>
+      <input id="newPass" name="newPass" type="password" placeholder="Ex.: exemplo-123" required />
+
+      <button type="submit">Enviar</button>
+    </form>
+
+    <div id="resultado" class="edu" style="display:none;">
+      <h2>Exercício de conscientização</h2>
+      <p>
+        Este foi um teste didático. Em situações reais, nunca troque sua senha por links recebidos por e-mail ou mensagens.
+        Digite a URL manualmente no navegador ou use favoritos oficiais. Verifique o domínio e o certificado (HTTPS), e
+        desconfie de mensagens com urgência, erros de ortografia ou domínios parecidos.
+      </p>
+      <ul>
+        <li><strong>Verifique o remetente:</strong> Endereços e domínios oficiais.</li>
+        <li><strong>Observe a URL:</strong> Evite cliques; digite o endereço oficial.</li>
+        <li><strong>Use 2FA:</strong> Ative autenticação em dois fatores.</li>
+        <li><strong>Gerenciador de senhas:</strong> Ajuda a detectar sites falsos e evita reutilização.</li>
+      </ul>
+      <p>
+        Nenhuma credencial real foi coletada. Se você inseriu dados verdadeiros, por favor altere sua senha no portal oficial agora.
+      </p>
+    </div>
+  </main>
+
+  <footer>
+    Laboratório acadêmico — somente para fins educativos.
+  </footer>
+
+  <script>
+    const form = document.getElementById('formSimulado');
+    const resultado = document.getElementById('resultado');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      // Em um lab real, você NÃO deve enviar credenciais.
+      // Se quiser métricas anônimas, envie apenas um identificador genérico.
+      const participantId = document.getElementById('participantId').value.trim();
+
+      // Exemplo de envio anônimo (comentar se não tiver backend):
+      // fetch('/metrics', {
+      //   method: 'POST',
+      //   headers: { 'Content-Type': 'application/json' },
+      //   body: JSON.stringify({ event: 'form_submitted', participantId })
+      // });
+
+      // Limpa o formulário e mostra o conteúdo educativo
+      form.reset();
+      resultado.style.display = 'block';
+      // Rola para o resultado
+      resultado.scrollIntoView({ behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
